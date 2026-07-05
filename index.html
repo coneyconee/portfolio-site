@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coen Peter Ng portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #060a07;
+            --terminal-bg: #0c120e;
+            --primary-green: #39ff14;
+            --dim-green: #1a8f0c;
+            --dark-green: #052603;
+            --text-color: #a3e6a3;
+            --font-family: 'Courier New', Courier, monospace;
+            --glow-strength: 0 0 4px rgba(57, 255, 20, 0.6);
+            --header-glow: 0 0 15px rgba(57, 255, 20, 0.8);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+            gap: 1.5rem;
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            50% { opacity: 1; }
+            100% { opacity: 0.99; }
+        }
+
+        .terminal-container {
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--terminal-bg);
+            border: 2px solid var(--primary-green);
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(57, 255, 20, 0.1);
+            overflow: hidden;
+            animation: flicker 4s infinite;
+        }
+
+        .terminal-header {
+            background-color: var(--dark-green);
+            border-bottom: 2px solid var(--primary-green);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid var(--primary-green);
+        }
+        .dot.red { background-color: rgba(255, 95, 87, 0.3); }
+        .dot.yellow { background-color: rgba(254, 188, 46, 0.3); }
+        .dot.green { background-color: rgba(40, 200, 64, 0.3); }
+
+        .terminal-title {
+            font-size: 0.85rem;
+            color: var(--primary-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: var(--glow-strength);
+        }
+
+        .terminal-body {
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            text-shadow: var(--header-glow);
+            margin-bottom: 0.5rem;
+            word-wrap: break-word;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed var(--dim-green);
+            padding-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: var(--primary-green);
+            text-shadow: var(--glow-strength);
+        }
+
+        .cta-container {
+            margin: 0.1rem 0;
+            padding: 0.3rem 1rem;
+            border: 1px solid var(--dim-green);
+            background-color: rgba(5, 38, 3, 0.3);
+            border-radius: 4px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .cta-container:hover {
+            border-color: var(--primary-green);
+            box-shadow: var(--glow-strength);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight:normal;
+            cursor: pointer;
+            text-decoration-style: double;
+            text-shadow: var(--glow-strength);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-link:hover {
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            color: var(--primary-green);
+            font-size: 1.6rem;
+            margin-top: 1rem;
+            margin-bottom: 1.2rem;
+            text-shadow: var(--glow-strength);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-list {
+            list-style: none;
+            padding-left: 0.5rem;
+        }
+
+        .project-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .project-item::before {
+            content: "> ";
+            color: var(--primary-green);
+            margin-right: 0.75rem;
+            text-shadow: var(--glow-strength);
+        }
+
+        .project-trigger {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            text-decoration: underline;
+            text-decoration-color: var(--dim-green);
+        }
+
+        .project-trigger:hover {
+            color: var(--primary-green);
+            text-shadow: var(--glow-strength);
+            text-decoration-color: var(--primary-green);
+            padding-left: 5px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(6, 10, 7, 0.85);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--terminal-bg);
+            border: 2px solid var(--primary-green);
+            border-radius: 6px;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-window {
+            transform: scale(1);
+        }
+
+        .modal-body {
+            padding: 1.75rem;
+        }
+
+        .modal-title {
+            color: var(--primary-green);
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+            text-shadow: var(--glow-strength);
+            border-bottom: 1px solid var(--dim-green);
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-color);
+        }
+
+        .modal-link-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            align-items: center;
+            border-top: 1px dashed var(--dim-green);
+            padding-top: 1rem;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--dark-green);
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: var(--glow-strength);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-green);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-green);
+        }
+
+        .close-btn {
+            background-color: transparent;
+            border: 1px solid var(--dim-green);
+            color: var(--dim-green);
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 95, 87, 0.2);
+            color: #ff5f57;
+            border-color: #ff5f57;
+            box-shadow: 0 0 10px rgba(255, 95, 87, 0.4);
+        }
+
+        .socials-flex {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-icon-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            padding: 1rem;
+            border: 1px dashed var(--dim-green);
+            border-radius: 6px;
+            width: 110px;
+        }
+
+        .social-icon-link:hover {
+            border-color: var(--primary-green);
+            box-shadow: var(--glow-strength);
+            transform: translateY(-4px);
+            background-color: rgba(5, 38, 3, 0.3);
+        }
+
+        .social-icon-link svg {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 0.75rem;
+            fill: currentColor;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background-color: var(--primary-green);
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            box-shadow: var(--glow-strength);
+        }
+
+        @keyframes blink {
+            from, to { background-color: transparent; }
+            50% { background-color: var(--primary-green); }
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: var(--dim-green);
+            opacity: 1.5;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events:none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dim-green);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0.75rem;
+            }
+            .terminal-body {
+                padding: 1.25rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .btn-link {
+                font-size: 0.9rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .socials-flex {
+                gap: 1rem;
+            }
+            .social-icon-link {
+                width: 95px;
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="terminal-title"></div>
+            <div></div>
+        </div>
+
+        <div class="terminal-body">
+            <h1 style="pointer-events: none; font-size: 2.5rem;">COEN PETER NG<span class="cursor"></span></h1>
+            <div class="subtitle" style="pointer-events: none;">Cybersecurity & Digital Forensics Student · Ngee Ann Polytechnic</div>
+
+            <p style="pointer-events: none;">
+                Hi, I’m Coen. Currently studying Cybersecurity & Digital Forensics. I have foundational experience in AI/ML and cybersecurity. I enjoy building Machine Learning solutions and reverse engineering.
+            </p>
+            
+            <div class="cta-container">
+                <button class="btn-link" onclick="openModal('modal-contact')">Looking for an intern? Let’s talk.</button>
+            </div>
+
+            <div style="margin: 5rem;">
+
+            </div>
+
+            <div class="section-title">
+                <span style="font-size: larger; font-weight: bold; pointer-events: none;">PROJECTS</span>
+            </div>
+
+            <ul class="project-list">
+                <li class="project-item">
+                    <button class="project-trigger" onclick="openModal('modal-astar')">internship at ASTAR bioinformatics institute</button>
+                </li>
+                <li class="project-item">
+                    <button class="project-trigger" onclick="openModal('modal-robot')">autonomous CV Robot (Raspberry Pi & Arduino)</button>
+                </li>
+                <li class="project-item">
+                    <button class="project-trigger" onclick="openModal('modal-sstctf')">SSTCTF co-founder/organiser</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        vibecoded site. please don't attack, there is no backend anyways.
+    </div>
+
+    <div id="modal-contact" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="dot red" onclick="closeModal('modal-contact')" style="cursor: pointer;"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-title">contact me</div>
+                <div></div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-title" style="text-align: center;"></h3>
+                <div class="socials-flex">
+                    <a href="https://www.linkedin.com/in/coen-peter-ng-a51487371/" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/coneyconee" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        GitHub
+                    </a>
+                </div>
+
+                <div class="modal-link-container">
+                    <button class="action-btn close-btn" onclick="closeModal('modal-contact')">CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-astar" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="dot red" onclick="closeModal('modal-astar')" style="cursor: pointer;"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-title"></div>
+                <div></div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-title">Analysing Ring-enhancing Brain Lesions using Artificial Intelligence</h3>
+                <p class="modal-desc">
+                    From Q3 2024 to Q4 2025, I was a project intern under Dr Lee Hwee Kuan of the A*STAR Bioinformatics Institute (BII). We developed a machine learning model capable of classifying infective & neoplastic brain lesions in immunocompromised patients. This project also served as my capstone project at the School of Science and Technology, Singapore.
+                </p>
+                <div class="modal-link-container">
+                    <button class="action-btn close-btn" onclick="closeModal('modal-astar')">CLOSE</button>
+                    <a href="https://drive.google.com/file/d/11OsXnqWHoe1PLRP2Zl4lLWhkrZmS2hLQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="action-btn">VIEW REPORT &gt;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-robot" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="dot red" onclick="closeModal('modal-robot')" style="cursor: pointer;"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-title"></div>
+                <div></div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-title">Autonomous CV Robot (Raspberry Pi & Arduino)</h3>
+                <p class="modal-desc">
+                    Served as the Computing developer in a 3-person team building a robot capable of autonomously gathering and delivering medical supplies. Over two months, I developed custom computer vision models for real-time object detection on a Raspberry Pi.
+                </p>
+                <div class="modal-link-container">
+                    <button class="action-btn close-btn" onclick="closeModal('modal-robot')">CLOSE</button>
+                    <a href="https://drive.google.com/file/d/1WT5aX5lixLh6YUMoVH91IZ1zy5Tm7blC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="action-btn">VIEW REPORT &gt;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-sstctf" class="modal-overlay" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-window">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="dot red" onclick="closeModal('modal-sstctf')" style="cursor: pointer;"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="terminal-title"></div>
+                <div></div>
+            </div>
+            <div class="modal-body">
+                <h3 class="modal-title">SSTCTF co-founder/organiser</h3>
+                <p class="modal-desc">
+                    SSTCTF is a student initiation founded in 2025. It is a beginner-friendly CTF aimed to give lower secondary school students a gateway into cybersecurity. I designed:<br><br>
+                    • 3 Reverse Engineering challenges<br>
+                    • 2 Forensics challenges<br><br>
+                    The CTF attracted over 60 students from across secondary schools in Singapore.
+                </p>
+                <div class="modal-link-container">
+                    <button class="action-btn close-btn" onclick="closeModal('modal-sstctf')">CLOSE</button>
+                    <a href="https://github.com/Seaa0/sstctfchallenges2025_public/" target="_blank" rel="noopener noreferrer" class="action-btn">ACCESS REPO &gt;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('active');
+                document.addEventListener('keydown', handleEscapeKey);
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('active');
+                document.removeEventListener('keydown', handleEscapeKey);
+            }
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        function handleEscapeKey(event) {
+            if (event.key === 'Escape') {
+                const activeModal = document.querySelector('.modal-overlay.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
